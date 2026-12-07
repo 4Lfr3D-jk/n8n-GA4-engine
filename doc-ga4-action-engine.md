@@ -1,7 +1,7 @@
-# GA4 Action Engine — Documentation
+# GA4 Action Engine : Documentation
 
 > **Blueprint 2/2 · n8n + LLM**
-> Transformer les données GA4 en préconisations hebdomadaires : détecter anomalies et opportunités, livrer des actions concrètes — sans dashboard à construire ni à interpréter.
+> Transformer les données GA4 en préconisations hebdomadaires : détecter anomalies et opportunités, livrer des actions concrètes sans dashboard à construire ni à interpréter.
 >
 > Accompagne le fichier `ga4-action-engine.json`.
 
@@ -36,7 +36,7 @@ Le blueprint inverse la logique : au lieu d'aller chercher l'information dans GA
 
 ## 2. Comment c'est construit
 
-Même colonne vertébrale que le blueprint CRM — c'est volontaire. Seuls la source et la logique de détection changent.
+Même colonne vertébrale que le blueprint CRM c'est volontaire. Seuls la source et la logique de détection changent.
 
 | # | Node | Rôle |
 |---|------|------|
@@ -55,12 +55,12 @@ Avant même d'appeler l'IA, le node de normalisation classe chaque page selon de
 
 | Type de signal | Déclencheur | Traitement |
 |----------------|-------------|------------|
-| Chute de conversion | Taux en baisse au-delà du seuil sur page stratégique | Priorité haute — souvent une casse technique |
+| Chute de conversion | Taux en baisse au-delà du seuil sur page stratégique | Priorité haute souvent une casse technique |
 | Chute de trafic | Sessions en baisse marquée vs période précédente | À investiguer (SEO, source tarie) |
 | Opportunité | Impressions ou sessions en forte hausse | À capitaliser (optimisation, contenu) |
 | Normal | Variations dans les bornes attendues | Ignoré, sauf page stratégique |
 
-> **Pourquoi filtrer avant l'IA.** Envoyer tout GA4 à un modèle serait coûteux et bruyant. En pré-filtrant les signaux notables côté n8n, on n'envoie à l'IA que ce qui mérite une analyse — le système reste rapide, économe et focalisé. C'est aussi une mesure de sécurité : moins de données transmises = moins de surface d'exposition.
+> **Pourquoi filtrer avant l'IA.** Envoyer tout GA4 à un modèle serait coûteux et bruyant. En pré-filtrant les signaux notables côté n8n, on n'envoie à l'IA que ce qui mérite une analyse le système reste rapide, économe et focalisé. C'est aussi une mesure de sécurité : moins de données transmises = moins de surface d'exposition.
 
 ### Les décisions d'architecture, et pourquoi
 
@@ -76,7 +76,7 @@ Avant même d'appeler l'IA, le node de normalisation classe chaque page selon de
 
 ## 3. La modularité, concrètement
 
-GA4 est universel par nature — l'API est la même pour tous les sites. La modularité porte donc sur l'IA et les canaux de sortie.
+GA4 est universel par nature l'API est la même pour tous les sites. La modularité porte donc sur l'IA et les canaux de sortie.
 
 | Composant | Node n8n | Effort |
 |-----------|----------|--------|
@@ -94,7 +94,7 @@ GA4 est universel par nature — l'API est la même pour tous les sites. La modu
 
 ## 4. Le node CONFIG
 
-**Aucun secret ici** — le credential Google vit dans le gestionnaire de Credentials n8n. Le property ID n'est pas un secret mais reste configurable.
+**Aucun secret ici** le credential Google vit dans le gestionnaire de Credentials n8n. Le property ID n'est pas un secret mais reste configurable.
 
 ```javascript
 const CONFIG = {
@@ -130,9 +130,9 @@ Exemple du brief reçu un lundi matin :
 
 ---
 
-## 6. Sécurité — la défense en profondeur
+## 6. Sécurité la défense en profondeur
 
-GA4 manipule des données agrégées, moins sensibles que le CRM — mais le workflow présente quand même des risques liés à l'IA et aux accès. Ils sont traités à chaque étape.
+GA4 manipule des données agrégées, moins sensibles que le CRM mais le workflow présente quand même des risques liés à l'IA et aux accès. Ils sont traités à chaque étape.
 
 ### 6.1 Injection de prompt via les chemins de page
 
@@ -170,7 +170,7 @@ GA4 manipule des données agrégées, moins sensibles que le CRM — mais le wor
 
 ## 7. Note sur les données
 
-GA4 fournit par défaut des données **agrégées et anonymisées** — pas de données personnelles directes. Le niveau RGPD est donc moins critique que pour le CRM, et la pseudonymisation n'est pas nécessaire ici.
+GA4 fournit par défaut des données **agrégées et anonymisées** pas de données personnelles directes. Le niveau RGPD est donc moins critique que pour le CRM, et la pseudonymisation n'est pas nécessaire ici.
 
 Deux réserves toutefois :
 - Si la propriété GA4 contient des **dimensions personnalisées** renseignées avec des données personnelles (ID utilisateur, email), le risque remonte — dans ce cas, exclure ces dimensions de la requête ou appliquer une pseudonymisation.
