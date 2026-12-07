@@ -30,7 +30,7 @@ Résultat : les anomalies sont détectées trop tard (une page qui a cessé de c
 
 Le blueprint inverse la logique : au lieu d'aller chercher l'information dans GA4, **l'information vient à toi, déjà interprétée et priorisée.**
 
-> **Le parti pris.** Ne pas reconstruire un Looker Studio. Un tableau de bord montre ce qui s'est passé, mais laisse l'interprétation à l'utilisateur — c'est précisément l'étape coûteuse. Ici, le livrable est l'action et sa justification, pas la métrique brute.
+> **Le parti pris.** Ne pas reconstruire un Looker Studio. Un tableau de bord montre ce qui s'est passé, mais laisse l'interprétation à l'utilisateur c'est précisément l'étape coûteuse. Ici, le livrable est l'action et sa justification, pas la métrique brute.
 
 ---
 
@@ -40,14 +40,14 @@ Même colonne vertébrale que le blueprint CRM c'est volontaire. Seuls la source
 
 | # | Node | Rôle |
 |---|------|------|
-| 1 | **Trigger** | Planification cron — lundi matin. Déclenchement autonome. |
+| 1 | **Trigger** | Planification cron  lundi matin. Déclenchement autonome. |
 | 2 | **CONFIG** | Property ID, fournisseur d'IA, pages stratégiques, seuils. Le seul node à adapter. |
-| 3 | **Source GA4** | Data API — compare les 7 derniers jours aux 7 précédents, par page et canal. |
+| 3 | **Source GA4** | Data API compare les 7 derniers jours aux 7 précédents, par page et canal. |
 | 4 | **Normalise + variations + anti-injection** | Compare les périodes, calcule les écarts, classe par type de signal, nettoie les chemins de page. |
 | 5 | **Garde-fou** | Des signaux notables existent-ils ? Sinon, message « rien à signaler ». |
 | 6 | **IA** | Mistral, Claude ou OpenAI. Priorise les signaux, formule des actions justifiées. |
 | 7 | **Parse + validation + sanitisation** | Parse, valide le schéma, échappe le HTML. |
-| 8 | **Distribue** | 3 canaux — Sheet (historique), Email (brief du lundi), Slack (anomalies critiques). |
+| 8 | **Distribue** | 3 canaux Sheet (historique), Email (brief du lundi), Slack (anomalies critiques). |
 
 ### La logique de détection
 
@@ -173,7 +173,7 @@ GA4 manipule des données agrégées, moins sensibles que le CRM mais le workflo
 GA4 fournit par défaut des données **agrégées et anonymisées** pas de données personnelles directes. Le niveau RGPD est donc moins critique que pour le CRM, et la pseudonymisation n'est pas nécessaire ici.
 
 Deux réserves toutefois :
-- Si la propriété GA4 contient des **dimensions personnalisées** renseignées avec des données personnelles (ID utilisateur, email), le risque remonte — dans ce cas, exclure ces dimensions de la requête ou appliquer une pseudonymisation.
+- Si la propriété GA4 contient des **dimensions personnalisées** renseignées avec des données personnelles (ID utilisateur, email), le risque remonte dans ce cas, exclure ces dimensions de la requête ou appliquer une pseudonymisation.
 - Le choix d'une **IA hébergée en UE** (Mistral) reste pertinent par principe de précaution et pour homogénéiser la posture de conformité avec le blueprint CRM.
 
 ---
@@ -205,4 +205,4 @@ date · page · signal · action · justification · impact · priorité · réa
 
 ---
 
-*GA4 Action Engine — documentation technique · Blueprint 2/2 · Architecture commune avec CRM Pipeline Intelligence.*
+*GA4 Action Engine : documentation technique · Blueprint 2/2 · Architecture commune avec CRM Pipeline Intelligence.*
