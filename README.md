@@ -2,7 +2,7 @@
 
 > Blueprint n8n + LLM. Chaque lundi, les données GA4 deviennent des préconisations concrètes et priorisées — sans dashboard à construire ni à interpréter.
 
-Transforme une propriété GA4 en brief hebdomadaire d'actions : quelle page corriger, quelle opportunité capitaliser, pourquoi. Détecte anomalies et opportunités, et livre l'action — pas la métrique brute.
+Transforme une propriété GA4 en brief hebdomadaire d'actions : quelle page corriger, quelle opportunité capitaliser, pourquoi. Détecte anomalies et opportunités, et livre l'action pas la métrique brute.
 
 ## Ce que ça fait
 
@@ -33,7 +33,7 @@ Même colonne vertébrale que le blueprint CRM — volontairement. Seules la sou
 
 1. Importer `ga4-action-engine.json` dans n8n (*Import from File*)
 2. Créer un **service account Google** avec le scope `analytics.readonly` **uniquement**
-3. Créer les **Credentials** n8n : Google, IA, Gmail, Slack — **jamais de clé en dur**
+3. Créer les **Credentials** n8n : Google, IA, Gmail, Slack **jamais de clé en dur**
 4. Éditer le node **CONFIG** : property ID, pages stratégiques, seuils
 5. Laisser tourner 2 semaines pour établir une base de comparaison, puis activer
 
@@ -41,17 +41,17 @@ Documentation complète : [`doc-ga4-action-engine.md`](./doc-ga4-action-engine.m
 
 ## Sécurité
 
-- **Anti-injection de prompt** — les chemins de page (texte issu du web) sont nettoyés puis isolés dans un bloc délimité
-- **Validation de sortie** — seules les pages réelles sont acceptées, HTML échappé, priorités bornées
-- **Pré-filtrage** — seuls les signaux notables sont envoyés à l'IA (moins de surface d'exposition, moins de coût)
-- **Secrets** — jamais dans le workflow, uniquement dans les Credentials n8n
-- **Moindre privilège** — service account Google en lecture seule
+- **Anti-injection de prompt** : les chemins de page (texte issu du web) sont nettoyés puis isolés dans un bloc délimité
+- **Validation de sortie** : seules les pages réelles sont acceptées, HTML échappé, priorités bornées
+- **Pré-filtrage** : seuls les signaux notables sont envoyés à l'IA (moins de surface d'exposition, moins de coût)
+- **Secrets** : jamais dans le workflow, uniquement dans les Credentials n8n
+- **Moindre privilège** : service account Google en lecture seule
 
 > ⚠️ **Avant de committer un export n8n** : ne jamais pousser un JSON qui contiendrait des credentials. Le `.gitignore` fourni exclut les exports locaux par précaution.
 
 ## Note sur les données
 
-GA4 fournit des données agrégées et anonymisées — le risque RGPD est plus faible que pour le CRM. Deux réserves : exclure les dimensions personnalisées contenant des données personnelles, et préférer une IA hébergée en UE par précaution.
+GA4 fournit des données agrégées et anonymisées le risque RGPD est plus faible que pour le CRM. Deux réserves : exclure les dimensions personnalisées contenant des données personnelles, et préférer une IA hébergée en UE par précaution.
 
 ## Avertissement
 
@@ -59,4 +59,4 @@ Blueprint fourni comme preuve de concept et base de travail. Quiconque le déplo
 
 ## Licence
 
-MIT (ou la licence de ton choix — à ajouter).
+MIT.
